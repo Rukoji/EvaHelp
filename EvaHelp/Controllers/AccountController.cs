@@ -30,14 +30,13 @@ namespace EvaHelp.Controllers
                 var result = await signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, false);
                 if (result.Succeeded)
                 {
-                    return RedirectToAction("Index", "Home");
+                    return RedirectToAction("Index", "FoodInventory");
                 }
                 else
                 {
                     ModelState.AddModelError("", "Invalid login attempt.");
                     return View(model);
                 }
-
             }
 
             return View(model);
@@ -154,7 +153,7 @@ namespace EvaHelp.Controllers
         public async Task<IActionResult> Logout()
         {
             await signInManager.SignOutAsync();
-            return RedirectToAction("Login", "Home");
+            return RedirectToAction("Login", "Account");
         }
 
     }

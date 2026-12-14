@@ -1,8 +1,73 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    body {
+        background: linear-gradient(135deg, #002366 0%, #0038A8 50%, #1E64C8 100%) !important;
+        min-height: 100vh;
+    }
+</style>
+
+<div class="container py-5">
+    <!-- Official Portal Banner -->
+    <div class="p-5 mb-4 bg-white border rounded-2 shadow-sm" style="border-top: 4px solid #0038A8 !important;">
+        <div class="container-fluid py-2">
+            <!-- Added Logo -->
+            <img src="~/images/logo.svg" alt="EvaHelp Logo" height="65" class="d-block mb-3" />
+
+            <span class="badge text-uppercase mb-2 px-3 py-2" style="background-color: #E8EEF7; color: #0038A8; letter-spacing: 0.05em;">
+                Official Relief &amp; Inventory Portal
+            </span>
+            <h1 class="display-6 fw-bold text-dark mt-2">EvaHelp Food &amp; Relief Management System</h1>
+            <p class="col-md-8 fs-5 text-secondary mt-3">
+                Centralized tracking for evacuation center food supplies, relief goods distribution, and inventory monitoring.
+            </p>
+            <div class="mt-4 d-flex gap-2">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-lg px-4 text-white" style="background-color: #0038A8;">
+                    Staff Portal Login
+                </a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary btn-lg px-4">
+                    Register Account
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimalist Info Cards -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm bg-white">
+                <div class="card-body p-4">
+                    <h6 class="text-uppercase fw-bold text-primary mb-2" style="font-size: 0.8rem;">01 / Stock Monitoring</h6>
+                    <h5 class="card-title fw-semibold">Real-Time Food Inventory</h5>
+                    <p class="card-text text-muted small">
+                        Track available rice, canned goods, water, and emergency rations across designated storage facilities.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm bg-white">
+                <div class="card-body p-4">
+                    <h6 class="text-uppercase fw-bold text-primary mb-2" style="font-size: 0.8rem;">02 / Expiration Alerts</h6>
+                    <h5 class="card-title fw-semibold">Batch &amp; Shelf-Life Control</h5>
+                    <p class="card-text text-muted small">
+                        Ensure first-in, first-out distribution to prevent spoilage and maintain food safety standards.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm bg-white">
+                <div class="card-body p-4">
+                    <h6 class="text-uppercase fw-bold text-primary mb-2" style="font-size: 0.8rem;">03 / Accountability</h6>
+                    <h5 class="card-title fw-semibold">Authorized Access Only</h5>
+                    <p class="card-tex7t text-muted small">
+                        All inventory updates and distribution logs are recorded under verified personnel accounts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
