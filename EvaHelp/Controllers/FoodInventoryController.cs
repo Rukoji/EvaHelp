@@ -75,5 +75,19 @@ namespace EvaHelp.Controllers
             return View("Index", items);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var item = await _context.FoodItems.FindAsync(id);
+            if (item != null)
+            {
+                _context.FoodItems.Remove(item);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

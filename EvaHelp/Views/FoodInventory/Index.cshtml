@@ -57,7 +57,7 @@
                                     <td class="text-muted">@(string.IsNullOrWhiteSpace(item.StorageLocation) ? "—" : item.StorageLocation)</td>
                                     <td class="text-end pe-4">
                                         <button type="button"
-                                                class="btn btn-sm btn-outline-primary edit-btn"
+                                                class="btn btn-sm btn-outline-primary edit-btn me-1"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#editItemModal"
                                                 data-id="@item.Id"
@@ -69,6 +69,11 @@
                                                 data-location="@item.StorageLocation">
                                             Edit
                                         </button>
+
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                              onsubmit="return confirm('Delete @item.ItemName from inventory?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </form>
                                     </td>
                                 </tr>
                             }
