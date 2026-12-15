@@ -3,6 +3,7 @@ using EvaHelp.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace EvaHelp.Controllers
@@ -157,5 +158,5 @@ namespace EvaHelp.Controllers
         }
 
     }
-        
+
 }

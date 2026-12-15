@@ -10,5 +10,8 @@ namespace EvaHelp.Data
         {
         }
         public DbSet<FoodItem> FoodItems { get; set; }
+
+        public DbSet<InventoryLogs> InventoryLogs { get; set; }
+
     }
 }

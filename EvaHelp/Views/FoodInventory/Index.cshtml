@@ -4,6 +4,15 @@
     ViewData["Title"] = "Food Inventory";
 }
 
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Food Inventory</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Create" class="btn btn-primary">Add New Item</a>
+        <a asp-action="History" class="btn btn-outline-secondary">View History Logs</a>
+    </div>
+</div>
+
+
 <div class="container py-4">
     <!-- Header & Add Button -->
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -141,9 +150,10 @@
 
 <!-- Edit Item Modal -->
 <div class="modal fade" id="editItemModal" tabindex="-1" aria-labelledby="editItemModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
             <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
                 <input type="hidden" id="edit-id" name="Id" />
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="editItemModalLabel">Edit Food Supply Item</h5>
@@ -181,9 +191,34 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Storage Location (Optional)</label>
+                        <input id="edit-location" name="StorageLocation" class="form-control" placeholder="e.g., Warehouse A, Shelf 2" />
                     </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn text-white" style="background-color: #0038A8;">Save Changes</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        const editModal = document.getElementById('editItemModal');
+        if (editModal) {
+            editModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                if (!button) return;
+
+                editModal.querySelector('#edit-id').value = button.getAttribute('data-id') || '';
+                editModal.querySelector('#edit-name').value = button.getAttribute('data-name') || '';
+                editModal.querySelector('#edit-category').value = button.getAttribute('data-category') || '';
+                editModal.querySelector('#edit-quantity').value = button.getAttribute('data-quantity') || '';
+                editModal.querySelector('#edit-unit').value = button.getAttribute('data-unit') || '';
+                editModal.querySelector('#edit-expiration').value = button.getAttribute('data-expiration') || '';
+                editModal.querySelector('#edit-location').value = button.getAttribute('data-location') || '';
+            });
+        }
+    </script>
+}

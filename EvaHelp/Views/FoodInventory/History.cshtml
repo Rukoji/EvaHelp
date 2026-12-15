@@ -1,0 +1,47 @@
+﻿@model IEnumerable<EvaHelp.Models.InventoryLogs>
+
+@{
+    ViewData["Title"] = "Inventory History Logs";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Edit & Delete History Logs</h2>
+    <a asp-action="Index" class="btn btn-secondary">Back to Inventory</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Date & Time</th>
+            <th>Action</th>
+            <th>Item Name</th>
+            <th>Details</th>
+            <th>Performed By</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">No history logs recorded yet.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.TimestampUtc.ToLocalTime().ToString("MMM dd, yyyy hh:mm tt")</td>
+                    <td>
+                        <span class="badge @(log.Action == "Delete" ? "bg-danger" : "bg-warning text-dark")">
+                            @log.Action
+                        </span>
+                    </td>
+                    <td>@log.ItemName</td>
+                    <td>@log.Changes</td>
+                    <td>@log.PerformedBy</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
