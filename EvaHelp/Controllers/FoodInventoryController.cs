@@ -1,5 +1,6 @@
 ﻿using EvaHelp.Data;
 using EvaHelp.Models;
+using EvaHelp.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -145,6 +146,7 @@ namespace EvaHelp.Controllers
 
             return View(logs);
         }
+
 
     }
 }

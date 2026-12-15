@@ -53,7 +53,9 @@
                         {
                             foreach (var item in Model)
                             {
-                                var isExpiringSoon = item.ExpirationDate <= DateTime.Today.AddDays(14);
+                                var isExpired = item.IsExpired();
+                                var isExpiringSoon = item.IsExpiringSoon();
+
                                 <tr>
                                     <td class="ps-4 fw-semibold">@item.ItemName</td>
                                     <td><span class="badge bg-light text-dark border">@item.Category</span></td>

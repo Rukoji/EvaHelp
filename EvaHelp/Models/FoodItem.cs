@@ -27,5 +27,18 @@ namespace EvaHelp.Models
 
         [Display(Name = "Storage Location")]
         public string? StorageLocation { get; set; }
+
+        public bool IsExpiringSoon(DateTime? referenceDate = null)
+        {
+            var today = (referenceDate ?? DateTime.Today).Date;
+            return ExpirationDate.Date <= today.AddDays(14) && ExpirationDate.Date >= today;
+        }
+
+        public bool IsExpired(DateTime? referenceDate = null)
+        {
+            var today = (referenceDate ?? DateTime.Today).Date;
+            return ExpirationDate.Date < today;
+        }
+
     }
 }
