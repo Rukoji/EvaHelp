@@ -1,4 +1,3 @@
 <Solution>
-  <Project Path="EvaHelp.Tests/EvaHelp.Tests.csproj" Id="67547b82-0419-4115-a998-3f1a461ebe3b" />
   <Project Path="EvaHelp/EvaHelp.csproj" />
 </Solution>

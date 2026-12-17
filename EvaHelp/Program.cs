@@ -1,9 +1,15 @@
 using EvaHelp.Data;
 using EvaHelp.Models;
+using EvaHelp.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IRegistrationService, RegistrationService>();
+builder.Services.AddScoped<IPasswordService, PasswordService>();
+
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

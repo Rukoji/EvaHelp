@@ -1,162 +1,104 @@
-﻿using EvaHelp.Models;
+﻿using EvaHelp.Services;
 using EvaHelp.ViewModels;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.EntityFrameworkCore;
-
 
 namespace EvaHelp.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly SignInManager<Users> signInManager;
-        private readonly UserManager<Users> userManager;
+        private readonly IAuthService _authService;
+        private readonly IRegistrationService _registrationService;
+        private readonly IPasswordService _passwordService;
 
-        public AccountController(SignInManager<Users> signInManager, UserManager<Users> userManager)
+        public AccountController(
+            IAuthService authService,
+            IRegistrationService registrationService,
+            IPasswordService passwordService)
         {
-            this.signInManager = signInManager;
-            this.userManager = userManager;
+            _authService = authService;
+            _registrationService = registrationService;
+            _passwordService = passwordService;
         }
-        public IActionResult Login()
-        {
-            return View();
-        }
+
+        public IActionResult Login() => View();
 
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
-            if (ModelState.IsValid)
-            {
-                var result = await signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, false);
-                if (result.Succeeded)
-                {
-                    return RedirectToAction("Index", "FoodInventory");
-                }
-                else
-                {
-                    ModelState.AddModelError("", "Invalid login attempt.");
-                    return View(model);
-                }
-            }
+            if (!ModelState.IsValid) return View(model);
 
+            var result = await _authService.LoginAsync(model);
+            if (result.Succeeded)
+                return RedirectToAction("Index", "FoodInventory");
+
+            ModelState.AddModelError("", "Invalid login attempt.");
             return View(model);
         }
 
-        public IActionResult Register()
-        {
-            return View();
-        }
+        public IActionResult Register() => View();
 
         [HttpPost]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            if (ModelState.IsValid)
-            {
-                Users users = new Users
-                {
-                    FullName = model.Name,
-                    Email = model.Email,
-                    UserName = model.Email,
-                };
+            if (!ModelState.IsValid) return View(model);
 
-                var result = await userManager.CreateAsync(users, model.Password);
+            var result = await _registrationService.RegisterAsync(model);
+            if (result.Succeeded)
+                return RedirectToAction("Login", "Account");
 
-                if (result.Succeeded)
-                {
-                    return RedirectToAction("Login", "Account");
-                }
-                else
-                {
-                    foreach (var error in result.Errors)
-                    {
-                        ModelState.AddModelError("", error.Description);
-                    }
+            foreach (var error in result.Errors)
+                ModelState.AddModelError("", error.Description);
 
-                    return View(model);
-                }
-
-            }
             return View(model);
         }
-        public IActionResult VerifyEmail()
-        {
-            return View();
-        }
+
+        public IActionResult VerifyEmail() => View();
 
         [HttpPost]
         public async Task<IActionResult> VerifyEmail(VerifyEmailViewModel model)
         {
-            if (ModelState.IsValid)
-            {
-                var user = await userManager.FindByEmailAsync(model.Email);
+            if (!ModelState.IsValid) return View(model);
 
-                if (user == null)
-                {
-                    ModelState.AddModelError("", "Email not found.");
-                    return View(model);
-                }
-                else
-                {
-                    return RedirectToAction("ChangePassword", "Account", new { username = user.UserName });
-                }
+            if (!await _passwordService.EmailExistsAsync(model.Email))
+            {
+                ModelState.AddModelError("", "Email not found.");
+                return View(model);
             }
-            return View(model);
+
+            return RedirectToAction("ChangePassword", "Account", new { username = model.Email });
         }
 
         public IActionResult ChangePassword(string username)
         {
             if (string.IsNullOrEmpty(username))
-            {
                 return RedirectToAction("VerifyEmail", "Account");
-            }
 
             return View(new ChangePasswordViewModel { Email = username });
         }
 
         [HttpPost]
-
         public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
         {
-            if (ModelState.IsValid)
-            {
-                var user = await userManager.FindByNameAsync(model.Email);
-                if (user != null)
-                {
-                    var result = await userManager.RemovePasswordAsync(user);
-                    if (result.Succeeded)
-                    {
-                        result = await userManager.AddPasswordAsync(user, model.NewPassword);
-                        return RedirectToAction("Login", "Account");
-                    }
-                    else
-                    {
-                        foreach (var error in result.Errors)
-                        {
-                            ModelState.AddModelError("", error.Description);
-                        }
-
-                        return View(model);
-                    }
-                }
-                else
-                {
-                    ModelState.AddModelError("", "Email not found");
-                    return View(model);
-                }
-            }
-            else
+            if (!ModelState.IsValid)
             {
                 ModelState.AddModelError("", "Something went wrong. try again.");
                 return View(model);
             }
+
+            var result = await _passwordService.ChangePasswordAsync(model);
+            if (result.Succeeded)
+                return RedirectToAction("Login", "Account");
+
+            foreach (var error in result.Errors)
+                ModelState.AddModelError("", error.Description);
+
+            return View(model);
         }
+
         public async Task<IActionResult> Logout()
         {
-            await signInManager.SignOutAsync();
+            await _authService.LogoutAsync();
             return RedirectToAction("Login", "Account");
         }
-
     }
-
 }
