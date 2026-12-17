@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Numerics;
 using EvaHelp.Models;
 
 namespace EvaHelp.ViewModels
@@ -23,10 +24,10 @@ namespace EvaHelp.ViewModels
     public class BundlePlanResult
     {
         public int AvailableItemTypes { get; init; }
-        public string TotalCombinations { get; init; } = "0";
-        public string TotalPermutations { get; init; } = "0";
-        public string CategoryBundleCount { get; init; } = "0";
-        public string CategoryFormula { get; init; } = "";
+        public BigInteger TotalCombinations { get; init; }
+        public BigInteger TotalPermutations { get; init; }
+        public BigInteger CategoryBundleCount { get; init; }
+        public IReadOnlyList<int> ItemsPerCategory { get; init; } = new List<int>();
         public bool TooManyToList { get; init; }
         public IReadOnlyList<SuggestedBundle> TopBundles { get; init; } = new List<SuggestedBundle>();
     }

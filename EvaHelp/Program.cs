@@ -15,8 +15,27 @@ builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IFoodItemRepository, FoodItemRepository>();
-builder.Services.AddSingleton<ICombinatoricsCalculator, CombinatoricsCalculator>();
 builder.Services.AddScoped<IBundlePlanner, BundlePlanner>();
+// Counting
+builder.Services.AddSingleton<ICombinationCalculator, CombinationCalculator>();
+builder.Services.AddSingleton<IPermutationCalculator, PermutationCalculator>();
+builder.Services.AddSingleton<IMultiplicationPrincipleCalculator, MultiplicationPrincipleCalculator>();
+builder.Services.AddSingleton<ICombinationEnumerator, CombinationEnumerator>();
+
+// Bundle planning
+builder.Services.AddSingleton<IUsableStockSelector, UsableStockSelector>();
+builder.Services.AddSingleton<IBundleRankingStrategy, CoverageFirstRanking>();
+builder.Services.AddSingleton<IBundleSuggester, BundleSuggester>();
+builder.Services.AddScoped<IBundlePlanner, BundlePlanner>();
+
+// Food inventory
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<IFoodItemRepository, FoodItemRepository>();
+builder.Services.AddScoped<IInventoryLogReader, InventoryLogRepository>();
+builder.Services.AddScoped<IInventoryLogStore, InventoryLogRepository>();
+builder.Services.AddSingleton<IFoodItemChangeDetector, FoodItemChangeDetector>();
+builder.Services.AddScoped<IInventoryLogWriter, InventoryLogWriter>();
+builder.Services.AddScoped<IFoodInventoryService, FoodInventoryService>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

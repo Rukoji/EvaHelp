@@ -53,8 +53,8 @@
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body">
                             <div class="text-muted small">One item per category</div>
-                            <div class="fs-3 fw-bold">@result.CategoryBundleCount</div>
-                            <div class="text-muted small">Counting principle: @result.CategoryFormula</div>
+                            <div class="fs-3 fw-bold">@result.CategoryBundleCount.ToString("N0")</div>
+                            <div class="text-muted small">Counting principle: @string.Join(" × ", result.ItemsPerCategory)</div>
                         </div>
                     </div>
                 </div>
@@ -71,7 +71,7 @@
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body">
                             <div class="text-muted small">Different bundle mixes</div>
-                            <div class="fs-3 fw-bold">@result.TotalCombinations</div>
+                            <div class="fs-3 fw-bold">@result.TotalCombinations.ToString("N0")</div>
                             <div class="text-muted small">Combinations: order doesn't matter</div>
                         </div>
                     </div>
@@ -80,7 +80,7 @@
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body">
                             <div class="text-muted small">Packing / handout sequences</div>
-                            <div class="fs-3 fw-bold">@result.TotalPermutations</div>
+                            <div class="fs-3 fw-bold">@result.TotalPermutations.ToString("N0")</div>
                             <div class="text-muted small">Permutations: order matters</div>
                         </div>
                     </div>
