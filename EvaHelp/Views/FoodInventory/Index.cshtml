@@ -7,8 +7,11 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Food Inventory</h2>
     <div class="d-flex gap-2">
+        <a asp-controller="BundlePlanner" asp-action="Index" class="btn btn-outline-primary">Bundle Planner</a>
         <a asp-action="History" class="btn btn-outline-secondary">View History Logs</a>
     </div>
+
+    
 </div>
 
 
@@ -207,18 +210,26 @@
 @section Scripts {
     <script>
         const editModal = document.getElementById('editItemModal');
+
+        const setValue = (id, value) => {
+            const field = document.getElementById(id);
+            if (field && 'value' in field) {
+                field.value = value || '';
+            }
+        };
+
         if (editModal) {
             editModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
+                const button = event['relatedTarget'];
                 if (!button) return;
 
-                editModal.querySelector('#edit-id').value = button.getAttribute('data-id') || '';
-                editModal.querySelector('#edit-name').value = button.getAttribute('data-name') || '';
-                editModal.querySelector('#edit-category').value = button.getAttribute('data-category') || '';
-                editModal.querySelector('#edit-quantity').value = button.getAttribute('data-quantity') || '';
-                editModal.querySelector('#edit-unit').value = button.getAttribute('data-unit') || '';
-                editModal.querySelector('#edit-expiration').value = button.getAttribute('data-expiration') || '';
-                editModal.querySelector('#edit-location').value = button.getAttribute('data-location') || '';
+                setValue('edit-id', button.getAttribute('data-id'));
+                setValue('edit-name', button.getAttribute('data-name'));
+                setValue('edit-category', button.getAttribute('data-category'));
+                setValue('edit-quantity', button.getAttribute('data-quantity'));
+                setValue('edit-unit', button.getAttribute('data-unit'));
+                setValue('edit-expiration', button.getAttribute('data-expiration'));
+                setValue('edit-location', button.getAttribute('data-location'));
             });
         }
     </script>

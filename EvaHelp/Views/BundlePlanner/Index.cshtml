@@ -1,0 +1,151 @@
+﻿@model EvaHelp.ViewModels.BundlePlannerViewModel
+
+@{
+    ViewData["Title"] = "Bundle Planner";
+    var result = Model.Result;
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">Relief Bundle Planner</h2>
+            <p class="text-muted small mb-0">See which bundles your current stock can support and how many families they cover.</p>
+        </div>
+        <a asp-controller="FoodInventory" asp-action="Index" class="btn btn-outline-secondary">Back to Inventory</a>
+    </div>
+
+    <!-- Inputs -->
+    <form method="get" asp-action="Index" class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div asp-validation-summary="All" class="text-danger small mb-2"></div>
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold">Item types per bundle</label>
+                    <input name="ItemsPerBundle" type="number" min="1" max="10" class="form-control"
+                           value="@Model.Request.ItemsPerBundle" required />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold">Families to serve</label>
+                    <input name="FamiliesToServe" type="number" min="1" class="form-control"
+                           value="@Model.Request.FamiliesToServe" required />
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn text-white" style="background-color: #0038A8;">Plan Bundles</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    @if (result != null)
+    {
+        if (result.AvailableItemTypes < Model.Request.ItemsPerBundle)
+        {
+            <div class="alert alert-warning">
+                Only <strong>@result.AvailableItemTypes</strong> usable item type(s) are in stock, which is fewer than
+                @Model.Request.ItemsPerBundle per bundle. Lower the number of items per bundle or restock.
+            </div>
+        }
+        else
+        {
+            <!-- Summary cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">One item per category</div>
+                            <div class="fs-3 fw-bold">@result.CategoryBundleCount</div>
+                            <div class="text-muted small">Counting principle: @result.CategoryFormula</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">Usable item types</div>
+                            <div class="fs-3 fw-bold">@result.AvailableItemTypes</div>
+                            <div class="text-muted small">In stock and not expired</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">Different bundle mixes</div>
+                            <div class="fs-3 fw-bold">@result.TotalCombinations</div>
+                            <div class="text-muted small">Combinations: order doesn't matter</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">Packing / handout sequences</div>
+                            <div class="fs-3 fw-bold">@result.TotalPermutations</div>
+                            <div class="text-muted small">Permutations: order matters</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested bundles -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-semibold">Suggested bundles</div>
+                <div class="card-body p-0">
+                    @if (result.TooManyToList)
+                    {
+                        <p class="text-muted p-4 mb-0">
+                            There are too many possible mixes to list. Try fewer item types per bundle.
+                        </p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Bundle contents</th>
+                                        <th>Bundles possible</th>
+                                        <th style="min-width: 200px;">Family coverage</th>
+                                        <th>Earliest expiry</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var bundle in result.TopBundles)
+                                    {
+                                        var barClass = bundle.CoveragePercent >= 100 ? "bg-success" : "bg-warning";
+                                        <tr>
+                                            <td class="ps-4">
+                                                @foreach (var item in bundle.Items)
+                                                {
+                                                    <span class="badge bg-light text-dark border me-1">@item.ItemName</span>
+                                                }
+                                                @if (bundle.UsesExpiringSoon)
+                                                {
+                                                    <span class="badge bg-danger">Uses expiring stock</span>
+                                                }
+                                            </td>
+                                            <td class="fw-semibold">@bundle.BundlesPossible</td>
+                                            <td>
+                                                <div class="progress" style="height: 10px;">
+                                                    <div class="progress-bar @barClass" style="width: @(bundle.CoveragePercent.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+                                                </div>
+                                                <small class="text-muted">
+                                                    @bundle.CoveragePercent.ToString("0.#")% of @Model.Request.FamiliesToServe families
+                                                </small>
+                                            </td>
+                                            <td>@bundle.Items.Min(i => i.ExpirationDate).ToString("MMM dd, yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <p class="text-muted small mt-3">
+                Each bundle uses 1 unit of every item in it. "Bundles possible" is limited by the item with the lowest stock.
+            </p>
+        }
+    }
+</div>

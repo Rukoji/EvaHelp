@@ -14,6 +14,10 @@ builder.Services.AddScoped<IPasswordService, PasswordService>();
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<IFoodItemRepository, FoodItemRepository>();
+builder.Services.AddSingleton<ICombinatoricsCalculator, CombinatoricsCalculator>();
+builder.Services.AddScoped<IBundlePlanner, BundlePlanner>();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 

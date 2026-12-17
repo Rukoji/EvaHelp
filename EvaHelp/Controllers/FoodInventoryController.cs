@@ -5,12 +5,15 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+
+
 namespace EvaHelp.Controllers
 {
     [Authorize]
     public class FoodInventoryController : Controller
     {
         private readonly AppDbContext _context;
+
 
         public FoodInventoryController(AppDbContext context)
         {
